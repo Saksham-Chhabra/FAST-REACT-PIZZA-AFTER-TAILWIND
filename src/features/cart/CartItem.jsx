@@ -1,0 +1,23 @@
+import Button from '../../ui/Button';
+import { formatCurrency } from '../../utils/helpers';
+
+function CartItem({ item }) {
+  const { pizzaId, name, quantity, totalPrice } = item;
+
+  return (
+    <li
+      key={pizzaId}
+      className="py-2 sm:flex sm:items-center sm:justify-between"
+    >
+      <p className="mb-1 sm:mb-0">
+        {quantity}&times; {name}
+      </p>
+      <div className="flex items-center justify-between text-sm font-bold sm:gap-6">
+        <p>{formatCurrency(totalPrice)}</p>
+        <Button type="small">Delete</Button>
+      </div>
+    </li>
+  );
+}
+
+export default CartItem;
